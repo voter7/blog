@@ -14,7 +14,7 @@ function App() {
   return (
     <>
       <h1 className={styles['blue']}>Шаблон для разработки</h1>
-      <i className="fa fa-camera-retro"></i>
+      {/* <i className="fa fa-camera-retro"></i> */}
     </>
   )
 }

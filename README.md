@@ -1,16 +1,28 @@
-# React + Vite
+Области хранения данных:
+- база данных на json-server
+- BFF
+- редакс стор
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+<!-- из них строится весь функционал приложения -->
+Сущности приложения:
+- пользователь: БД (список пользователей), BFF (сессия текущего), стор (отображение в браузере)
+- роль пользователя: БД (список ролей), BFF (сессия пользователя с ролью), стор (использование на коиенте)
+- статья: БД (список статей), стор (отображение в браузере)
+- комментарий: БД (список комментариев), стор (отображение в браузере)
 
-## React Compiler
+Таблицы БД:
+- пользователи - users: id / login / name / password / registed_at / role_id
+- роли - roles: id / name
+- статьи - posts: id / title / image_url / content / published_at
+- комментарии - comments: is / author_id / post_id / content
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+Схема состояния на BFF:
+- сессия текущего пользователя: login / password / roles
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Схема для редакс стора (на клиенте):
+- user: id / login / role_id
+- posts: массив post: id / title / imageUrl / publishedAt / commentsCount
+- posts: id / title / imageUrl / content / publishedAt / comments: массив comment: id / author / content / publishedAt
+- users: массив user: id / login/ registeredAt / role
