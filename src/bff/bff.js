@@ -25,6 +25,7 @@ export const server = {
             res: createSession(user.role_id),
         };
     },
+
     async register(regLogin, regPassword) {
         const user = await getUser(regLogin);
 
